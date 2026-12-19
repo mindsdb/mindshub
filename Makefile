@@ -137,8 +137,8 @@ baseline:  ## snap every submodule back to the superproject's pinned commits
 	@echo "✓ submodules reset to pinned baseline."
 
 pin:    ## record the submodules' CURRENT commits as the superproject pins
-	git add $(FRONTEND) $(API) $(AGENT) $(VAULT)
-	@git diff --cached --quiet -- $(FRONTEND) $(API) $(AGENT) $(VAULT) \
+	git add -f $(FRONTEND) $(API) $(AGENT) $(VAULT)
+	@git diff --cached --quiet --ignore-submodules=none -- $(FRONTEND) $(API) $(AGENT) $(VAULT) \
 		&& echo "Nothing to pin — submodule commits already match." \
 		|| git commit -m "chore: bump submodule pins"
 	@echo "→ push the superproject to share the new pins."

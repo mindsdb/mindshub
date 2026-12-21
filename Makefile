@@ -125,11 +125,11 @@ refs:   ## print the refs the next make/run will use
 
 use:    ## check out the configured refs across submodules (REF=… or dev.env)
 	-git -C $(FRONTEND) fetch -q origin $(FRONTEND_REF)
-	-git -C $(FRONTEND) checkout $(FRONTEND_REF)
+	git -C $(FRONTEND) checkout $(FRONTEND_REF)
 	-git -C $(API) fetch -q origin $(API_REF)
-	-git -C $(API) checkout $(API_REF)
+	git -C $(API) checkout $(API_REF)
 	-git -C $(AGENT) fetch -q origin $(AGENT_REF)
-	-git -C $(AGENT) checkout $(AGENT_REF)
+	git -C $(AGENT) checkout $(AGENT_REF)
 	@echo "✓ on: frontend=$(FRONTEND_REF) core_api=$(API_REF) core_agent=$(AGENT_REF)"
 
 baseline:  ## snap every submodule back to the superproject's pinned commits

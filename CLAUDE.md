@@ -139,15 +139,9 @@ npm run dev:web
 
 Open `http://localhost:5173/`. The FastAPI backend starts automatically on `http://127.0.0.1:26866`.
 
-### Skip Keycloak auth (required for local dev)
+### Local Keycloak auth
 
-By default the web app redirects to MindsHub SSO on first load. To bypass this locally, create `frontend/src/renderer/.env` (Vite's root is `src/renderer`, not `frontend/`):
-
-```bash
-echo "VITE_SKIP_AUTH=true" > frontend/src/renderer/.env
-```
-
-Then restart `npm run dev:web`. The Keycloak redirect will be skipped and the app loads the onboarding screen directly where you can enter a BYOK API key.
+By default the web app redirects to MindsHub SSO on first load. There is no `VITE_SKIP_AUTH` bypass in the renderer; `http://localhost:5173/` must be registered as an allowed redirect URI on the dev Keycloak client. If the login page returns `Invalid parameter: redirect_uri`, use a registered local redirect URI or ask a maintainer to add `localhost:5173` to the dev client.
 
 ### First-time symlink fix
 
